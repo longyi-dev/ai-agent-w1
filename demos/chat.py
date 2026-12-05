@@ -1,21 +1,25 @@
 # -*- coding: utf-8 -*-
 """
-chat.py · W1 D5（12-03）
+chat.py · W1 D6（12-05 补做，原定 12-04）
 对应知识卡：01-地基/第一次调用LLM-API
 
-这个文件干什么：第一次真正调用大模型（DeepSeek），并做三个实验。
-跑起来：python chat.py（先在 .env 里放好 key）
-当前状态：实验3——两轮对话，看模型记不记得上一轮。
+这个文件干什么：能连续对话的命令行 AI——多轮不失忆、流式输出、输入 exit 退出。
+跑起来：python demos/chat.py（先在 .env 里放好 key）
+验收：连续 5 轮不失忆 + 字逐个蹦 + exit 正常退出（2026-12-05 已通过）
 
-三个实验的演进（你想复习时按这个顺序改回去试）：
-1. temperature=0 vs 1.2：0 稳定（近义词抖动），1.2 句式乱变
-2. 加 system 消息定人设：技术说明书口吻 → 街坊大妈口吻
-3. 当前版本：user→assistant→user 三条消息，测"记忆"
+从 D5 到 D6 的演进（复习时按这个顺序看）：
+- D5：问一句答一句。messages 写死三条，模型靠"你把历史塞进去"才有记忆
+- D6：把请求包进 while 循环，每轮把问答 append 回 messages——程序自动维护历史
 
-踩过的坑：
-- 中文逗号 U+FF0C（打完中文内容没切回英文输入法）
-- role 写成 user 而不是 system，人设不生效
-- 两条 dict 之间漏逗号
+核心理解：
+模型本身没有记忆。它记得"梁毅、中医养生"，是因为你把历史全塞进 messages 了。
+D6 做的事，就是让程序自动把每次问答追加进去。
+
+踩过的坑（D6）：
+- resp = create(...) 却写 for chunk in stream —— 变量名对不上 → NameError
+- 把流式（for chunk）和非流式（resp.choices[0].message.content）两套写法缝一起 → 语法乱
+- 命令里把终端提示符一起复制 → zsh parse error
+- demos/chet.py —— chat 拼成 chet → 找不到文件
 """
 
 import os
@@ -32,15 +36,33 @@ client = OpenAI(
     base_url="https://api.deepseek.com/v1",  # 指向 DeepSeek；/v1 不能漏，http 要 https
 )
 
-# 发一次请求：create = 创建一次对话补全
-resp = client.chat.completions.create(
-    model="deepseek-chat",       # 模型名，写错会返回空或 404
-    messages=[                   # 对话历史：模型只看这里面的内容，本身没有记忆
-        {"role": "user", "content": "我叫梁毅，我喜欢中医养生"},
-        {"role": "assistant", "content": "好的，梁毅，我记住了"},  # 自己编的"历史回复"
-        {"role": "user", "content": "我叫什么？我喜欢什么？"},    # 考它记不记得
-    ],
-    temperature=1.2,             # 0=保守稳定；1.2=大胆多变
-)
-# 取回答：choices[0] = 第一个候选答案；message.content = 文字内容
-print(resp.choices[0].message.content)
+# messages = 对话历史。空列表 = 从零开始，模型什么都不记得
+messages = []
+
+# while True = 无限循环，一直等用户输入；只有 break 能跳出
+while True:
+    q = input("你:")                         # input 拿到的是字符串，永远
+    if q == "exit":                          # 输入 exit 时
+        break                                # 跳出循环，程序结束
+
+    # 把用户这句话加进历史（role=user 表示"这是人说的"）
+    messages.append({"role": "user", "content": q})
+
+    # 流式请求：stream=True 表示"一边生成一边发"，不是等全部生成完
+    # 变量名必须叫 stream，下面 for chunk in stream 才能对上
+    stream = client.chat.completions.create(
+        model="deepseek-chat",
+        messages=messages,                   # 每次都把完整历史发过去（记忆的真相）
+        stream=True,                         # ★ 打开流式
+    )
+
+    answer = ""                              # 空字符串，准备把模型的话一块块拼起来
+    for chunk in stream:                     # 模型生成一块，这里就收到一块
+        d = chunk.choices[0].delta.content   # 取出这一块的文字
+        if d:                                # 有些块是空的，跳过
+            print(d, end="", flush=True)     # end="" 不换行、flush=True 立刻显示 → 字逐个蹦
+            answer += d                      # 拼进完整回答，一会儿要存进历史
+
+    print()                                  # 流式打完补一个换行，好看
+    # 把模型的回答也加进历史（role=assistant）——下一轮它才记得自己说过什么
+    messages.append({"role": "assistant", "content": answer})

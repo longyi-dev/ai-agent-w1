@@ -12,10 +12,10 @@
 | 2 | `bmi.py` | W1 D3（12-01） | [[Python最小必要集]] · `**` 乘方 | 算出的 BMI 数字 | 不需要 |
 | 3 | `ask.py` | W1 D4（12-02） | [[Python最小必要集]] · input/类型转换 | 问名字年龄，算明年几岁 | 不需要 |
 | 4 | `sum.py` | W1 D4（12-02） | [[Python最小必要集]] · int() 转换 | 输入两数，输出和 | 不需要 |
-| 5 | `chat.py` | W1 D5（12-03） | [[第一次调用LLM-API]] | 模型回答（当前是实验3：两轮对话） | **需要**（DeepSeek key 放 `.env`） |
+| 5 | `chat.py` | W1 D5–D6（12-03/05） | [[第一次调用LLM-API]] | 连续对话 AI：多轮不失忆 + 流式输出 + exit 退出 | **需要**（DeepSeek key 放进 `.env` 的 `OPENAI_API_KEY`） |
 
 > 前四个都在 `01-地基/Python最小必要集` 的范围内——它是 W1 的核心卡。
-> **API Key 提醒**：只有 `chat.py` 需要 key。没配 `.env` 时，前四个照跑不误；`chat.py` 要先按 D5 任务表把 key 放进 `.env`。
+> **API Key 提醒**：只有 `chat.py` 需要 key。没配 `.env` 时，前四个照跑不误；`chat.py` 要先按 D5 任务表把 DeepSeek key 放进 `.env` 的 `OPENAI_API_KEY`（照 `.env.example` 填）。
 
 ## 核心要点（这一章到底学会了什么）
 
@@ -31,7 +31,10 @@
 `f"你好 {name}"` 里的 `f` 表示"花括号要换成真实值"。没有 f，`{name}` 就是普通文字。你昨晚把 name 写进引号里输出 `你好,name`，就是这个坑的反面。
 
 **4. 调用大模型 = 发一条结构化消息（chat.py）**
-`messages` 是对话历史，每条标 `role`：`system` 定人设、`user` 是提问、`assistant` 是历史回复。**模型本身没有记忆**——实验 3 它记得"梁毅、中医养生"，是因为你把历史塞进了 messages。
+`messages` 是对话历史，每条标 `role`：`system` 定人设、`user` 是提问、`assistant` 是历史回复。**模型本身没有记忆**——它记得"梁毅、中医养生"，是因为你把历史塞进了 messages。D6 的关键是：把请求包进 `while True` 循环，每轮把问答 `append` 回 messages——程序自动维护历史，就能连续聊。
+
+**5. 流式输出 = 收一块打印一块**
+`stream=True` 打开流式；`for chunk in stream` 一块块收；`print(d, end="", flush=True)` 让字逐个蹦；`answer += d` 拼回完整回答存进历史。**流式和非流式（`resp.choices[0].message.content`）是两条路，二选一，不能混。**
 
 > **一句话串起来**：把值装进盒子（变量）→ 分清文字还是数字（类型）→ 用 f-string 填进句子（输出）→ 把句子装进 messages 发给大模型（chat.py）。W1 五个 demo 全在这条线上。
 
