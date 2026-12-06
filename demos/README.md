@@ -13,6 +13,7 @@
 | 3 | `ask.py` | W1 D4（12-02） | [[Python最小必要集]] · input/类型转换 | 问名字年龄，算明年几岁 | 不需要 |
 | 4 | `sum.py` | W1 D4（12-02） | [[Python最小必要集]] · int() 转换 | 输入两数，输出和 | 不需要 |
 | 5 | `chat.py` | W1 D5–D6（12-03/05） | [[第一次调用LLM-API]] | 连续对话 AI：多轮不失忆 + 流式输出 + exit 退出 | **需要**（DeepSeek key 放进 `.env` 的 `OPENAI_API_KEY`） |
+| 6 | `bool_demo.py` | W1 D7（12-06） | [[Python最小必要集]] · 布尔 | 5 行输出：True/False/类型/True+1/比较（费曼自测产物，没看视频） | 不需要 |
 
 > 前四个都在 `01-地基/Python最小必要集` 的范围内——它是 W1 的核心卡。
 > **API Key 提醒**：只有 `chat.py` 需要 key。没配 `.env` 时，前四个照跑不误；`chat.py` 要先按 D5 任务表把 DeepSeek key 放进 `.env` 的 `OPENAI_API_KEY`（照 `.env.example` 填）。
