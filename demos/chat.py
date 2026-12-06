@@ -11,6 +11,20 @@ chat.py · W1 D6（12-05 补做，原定 12-04）
 - D5：问一句答一句。messages 写死三条，模型靠"你把历史塞进去"才有记忆
 - D6：把请求包进 while 循环，每轮把问答 append 回 messages——程序自动维护历史
 
+历史版本速查（硬盘只留最新版，旧版在 git 里；这里列关键差异，复习不用敲 git show）：
+- D5 版（commit 734959c）核心三行：
+      messages = [{"role":"user","content":"用一句话解释..."}]   # 写死的历史
+      resp = client.chat.completions.create(model=..., messages=messages)   # 非流式，一次性拿
+      print(resp.choices[0].message.content)   # 直接打印完整回答
+  → 跑一次就结束，没有循环、没有 append、没有 stream
+
+- D6 版（当前，commit fced430）关键差异：
+      ① messages = []                      # 空列表，不写死
+      ② while True: + if q == "exit": break  # 循环 + 退出
+      ③ messages.append(user消息) / append(assistant消息)  # 每轮自动维护历史
+      ④ stream=True + for chunk in stream + print(d, end="", flush=True)  # 流式逐字
+  → 想看 D5 完整原文：git show 734959c:demos/chat.py
+
 核心理解：
 模型本身没有记忆。它记得"梁毅、中医养生"，是因为你把历史全塞进 messages 了。
 D6 做的事，就是让程序自动把每次问答追加进去。
