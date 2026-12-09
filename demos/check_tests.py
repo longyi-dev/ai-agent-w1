@@ -46,9 +46,9 @@ errors = []
 
 # ── ③ 检查总量（第一道门槛）──────────────────────────────
 # 为什么先查总数：一条题都没有的话，下面的循环就白跑了——先卡住最基本的。
-# len(tests) = 列表里有多少条；%d 是"填数字的坑"，把 len(tests) 填进去。
+# len(tests) = 列表里有多少条；f-string 的 {len(tests)} 会把这个数直接填进字符串。
 if len(tests) < 20:
-    errors.append("总数 %d 条，不足 20" % len(tests))  # append = 往账本记一笔
+    errors.append(f"总数 {len(tests)} 条，不足 20")  # append = 往账本记一笔
 
 # ── ④ 逐条检查字段（核心块）──────────────────────────────
 # 这一块干两件事：① 检查每条题的字段齐不齐 ② 顺便数无答案题有几条。
@@ -58,28 +58,28 @@ for i, t in enumerate(tests, 1):
     # 检查 question 有没有写。t.get("question") = 取这个字段，没有就返回空（不会报错）。
     # 为什么不用 t["question"]：那种写法字段不存在会直接崩，get() 更安全。
     if not t.get("question"):
-        errors.append("第%d条缺 question" % i)
+        errors.append(f"第{i}条缺 question")
 
     # 分支：有答案题 和 无答案题，检查的规则不一样
     if t.get("type") == "无答案":
         no_answer += 1  # 数一条
         # 无答案题的 ground_truth 必须是空的——有答案就矛盾了
         if t.get("ground_truth"):
-            errors.append("第%d条是无答案题但有 ground_truth" % i)
+            errors.append(f"第{i}条是无答案题但有 ground_truth")
     else:
         # 有答案题反过来：ground_truth 必须有内容
         if not t.get("ground_truth"):
-            errors.append("第%d条有答案题缺 ground_truth" % i)
+            errors.append(f"第{i}条有答案题缺 ground_truth")
 
     # 检查 type 是不是认识的类型。"not in [列表]" = 不在名单里 → 记一笔。
     if t.get("type") not in ["事实型", "操作型", "对比型", "判断型", "多跳", "多跳型", "无答案"]:
-        errors.append("第%d条 type 不认识: %s" % (i, t.get("type")))
+        errors.append(f"第{i}条 type 不认识: {t.get('type')}")
 
 # ── ⑤ 检查无答案题数量（用上④数出来的结果）──────────────
 # 这就是块与块的联系：④ 里 no_answer 数出来的值，这里才用。
 # 为什么要求至少 3 条：太少测不出幻觉问题（你刚才费曼讲过的）。
 if no_answer < 3:
-    errors.append("无答案题只有 %d 条，至少 3 条" % no_answer)
+    errors.append(f"无答案题只有 {no_answer} 条，至少 3 条")
 
 # ── ⑥ 出报告（翻账本）───────────────────────────────────
 # 前面 5 步都在往 errors 记账，这一步只是把账本念出来。
@@ -90,4 +90,4 @@ if errors:
         print("  -", e)
 else:
     # 账本是空的 → 全过。这里用到了 ③ 的 len(tests) 和 ④ 的 no_answer。
-    print("✅ 校验通过: 共 %d 条, 无答案 %d 条" % (len(tests), no_answer))
+    print(f"✅ 校验通过: 共 {len(tests)} 条, 无答案 {no_answer} 条")
