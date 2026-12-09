@@ -114,14 +114,14 @@
     {
         "question":"感冒六型辨治是哪六个？",
         "ground_truth":"风寒（发热怕冷）/ 风热（心烦口渴咽干痛）/ 风湿（头身困重）/ 凉燥（恶风怕冷口干）/ 热燥（燥热烦躁）/ 中暑",
-        "type":"多跳型",
+        "type":"多跳",
         "evidence_chunk_ids":[]
     
     },
     {
         "question":"学好中药三条路是什么？",
         "ground_truth":"学好中药不是背药性，是三条路一起走：懂偏性（以偏纠偏）、自己内证过（第一手）、见过药怎么长（现场）",
-        "type":"多跳型",
+        "type":"多跳",
         "evidence_chunk_ids":[]
 
     },
@@ -144,7 +144,7 @@
         "ground_truth":"",
         "type":"无答案",
         "evidence_chunk_ids":[]
-        
+
     }
 
 ]
