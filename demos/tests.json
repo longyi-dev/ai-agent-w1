@@ -1,0 +1,152 @@
+[
+    {
+        "question":"艾灸后为什么要滋阴？",
+        "ground_truth":"补阳后会耗损津液，所以灸后要滋阴",
+        "type":"操作型",
+        "evidence_chunk_ids":[]
+
+    },
+    {
+        "question": "鼻炎的深层原因是什么？",
+        "ground_truth": "是肝郁-心里压力大、阳气升不上去、生机郁住，鼻塞只是结果",
+        "type":"事实型",
+        "evidence_chunk_ids":[]
+
+    },
+    {   
+        "question":"便秘是不是一种病？",
+        "ground_truth":"肝郁、气虚、血虚、阴虚、精虚都能致便秘——先分因再谈治，通便不是一味泻。底层还有一个机制：大肠二便靠肾阴供养，肾阴不足，别处就分夺供养大肠的阴液",
+        "type":"判断型",
+        "evidence_chunk_ids":[]
+
+    },
+    {
+        "question":"病气和正气是一回事吗？",
+        "ground_truth":"病只是正常生命的一种变异：正气主生长保持，病气主破坏变形，但根子是同一个",
+        "type":"对比型",
+        "evidence_chunk_ids":[]
+
+    },
+    {
+        "question":"香砂六君丸的主要配伍是什么？",
+        "ground_truth":"",
+        "type":"无答案",
+        "evidence_chunk_ids":[]
+
+    },
+    {
+        "question":"汗为什么是心液？",
+        "ground_truth":"汗为心液、心肾之液，它是心和肾里边的津液、精华的外泄,现在来说就是属于我们血浆的成分",
+        "type":"事实型",
+        "evidence_chunk_ids":[]
+
+    },
+    {
+        "question":"三高为什么是痰核瘀堵？",
+        "ground_truth":"三高不是三个指标问题，是一个堵的问题：血压=血脉压力（堵则压力升）、血脂=痰核粥样斑块、血糖=水谷精微吸收率。血行则压力降——把堵化开，指标是结果不是病本身",
+        "type":"事实型",
+        "evidence_chunk_ids":[]
+
+    },
+    {
+        "question":"什么是病毒？",
+        "ground_truth":"病毒是风寒暑湿燥火（六气）的浓缩累积",
+        "type":"事实型",
+        "evidence_chunk_ids":[]
+
+    },
+    {
+        "question":"人吃饭后为什么会犯困？",
+        "ground_truth":"消化要调集大量精气神到肠胃，心脑供血就不足，人就困",
+        "type":"事实型",
+        "evidence_chunk_ids":[]
+
+    },
+    {
+        "question":"胃胀该怎么办？",
+        "ground_truth":"先通再调理",
+        "type":"操作型",
+        "evidence_chunk_ids":[]
+
+    },
+    {
+        "question":"减肥要调理的中枢位置是哪里？",
+        "ground_truth":"脾胃",
+        "type":"操作型",
+        "evidence_chunk_ids":[]
+
+    },
+    {
+        "question":"阳康以后浑身骨头疼,先调理哪里？",
+        "ground_truth":"强肾补髓",
+        "type":"操作型",
+        "evidence_chunk_ids":[]
+
+    },
+    {
+        "question":"冬病夏治和平时进补有什么不同？",
+        "ground_truth":"阴历四月是纯阳火大耗，阳气在人体留不住，精元消耗大。怎样补是很关键,该补的精一定要补。同时慢性病到了该复发的时候——正邪交锋期，补得不对等于把邪气也补进去了。所以冬病夏治不是要不要补的问题，是怎么补才不白补的问题。",
+        "type":"对比型",
+        "evidence_chunk_ids":[]
+
+    },
+    {
+        "question":"补肾精和补心阳是一回事吗？",
+        "ground_truth":"补心阳（强心）是踩油门，没油时踩油门更耗能、人挂得更快。正确做法是补肾精补肾阴",
+        "type":"对比型",
+        "evidence_chunk_ids":[]
+
+    },
+    {
+        "question":"冬天运动出汗越多越好，对吗?",
+        "ground_truth":"出汗在一定程度上等于出血",
+        "type":"判断型",
+        "evidence_chunk_ids":[]
+
+    },
+    {
+        "question":"进补之前需要判断什么？",
+        "ground_truth":"是堵还是空",
+        "type":"判断型",
+        "evidence_chunk_ids":[]
+
+    },
+    {
+        "question":"感冒六型辨治是哪六个？",
+        "ground_truth":"风寒（发热怕冷）/ 风热（心烦口渴咽干痛）/ 风湿（头身困重）/ 凉燥（恶风怕冷口干）/ 热燥（燥热烦躁）/ 中暑",
+        "type":"多跳型",
+        "evidence_chunk_ids":[]
+    
+    },
+    {
+        "question":"学好中药三条路是什么？",
+        "ground_truth":"学好中药不是背药性，是三条路一起走：懂偏性（以偏纠偏）、自己内证过（第一手）、见过药怎么长（现场）",
+        "type":"多跳型",
+        "evidence_chunk_ids":[]
+
+    },
+    {
+        "question":"风热感冒的中成药有哪几种？",
+        "ground_truth":"",
+        "type":"无答案",
+        "evidence_chunk_ids":[]
+
+    },
+    {
+        "question":"中医和西医对人体的切入点有什么不同？",
+        "ground_truth":"中医讲功能不讲肉体",
+        "type":"对比型",
+        "evidence_chunk_ids":[]
+
+    },
+    {
+        "question":"补中益气汤各味药的克数配比？",
+        "ground_truth":"",
+        "type":"无答案",
+        "evidence_chunk_ids":[]
+        
+    }
+
+]
+
+
