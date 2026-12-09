@@ -1,4 +1,16 @@
-import json 
+# -*- coding: utf-8 -*-
+"""
+fewshot_cot.py · W2 D9（12-08）
+对应知识卡：02-LLM核心/Prompt工程
+
+这个文件干什么：对比三种 prompt 写法——A 纯指令 / B few-shot(3个示例) / C CoT(分步指令)，
+               在同一批养生输入上的效果差异。
+为什么做：验证"示例 vs 规则，模型听谁的"——B 的 3 个示例都是一行内①②③，
+         输出 10/10 跟着走；A/C 没示例就排版自由。示例错比规则错危害大。
+跑起来：python demos/fewshot_cot.py（先在 .env 放好 key）
+会看到：A/B/C 各 10 段输出，每段标了版本和条数（共 30 段）。
+"""
+import json
 import os
 from openai import OpenAI
 from dotenv import load_dotenv

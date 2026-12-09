@@ -1,3 +1,13 @@
+# -*- coding: utf-8 -*-
+"""
+prompt_v1.py · W2 D8（12-07）
+对应知识卡：02-LLM核心/Prompt工程
+
+这个文件干什么：对比"随手版 prompt(v0)"和"四要素 prompt(v1)"在同一个养生改写任务上的效果。
+为什么做：验证"写清楚要求"到底有多大用——结果 v0 0/5、v1 5/5，用数字证明而不是凭感觉。
+跑起来：python demos/prompt_v1.py（先在 .env 放好 key）
+会看到：v0 和 v1 各 5 段输出，每段标了版本和轮次。
+"""
 import os
 from openai import OpenAI
 from dotenv import load_dotenv
