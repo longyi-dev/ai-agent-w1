@@ -3,7 +3,7 @@
 tool_call.py ∙ W2 D12 (12-11)
 对应知识卡：02-LLM核心/结构化输出与FunctionCalling
 
-这个文件干什么：定义 2 个工具（get_time/count_words）,炮筒完整调用链--
+这个文件干什么：定义 2 个工具（get_time/count_words）,跑通完整调用链--
                模型发起调用 → 你的代码执行 → 结果回灌 → 模型生成最终回答。
 为什么做：六步流程是所有 Agen 的地基。今天跑通它， W5 手写 Agent 就有了骨架。
 跑起来：python demos/tool_call.py (先在 .env 放好key)
