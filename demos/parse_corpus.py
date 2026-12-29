@@ -56,3 +56,18 @@ def parse_md(path):
 #       data = parse_md(md_path)              ← 调用上面的函数
 #       写出到 out / (md_path.stem + ".json") ← 注意用 ensure_ascii=False 保中文
 #   最后 print 解析了几篇、总段落数
+count = 0
+total_sections = 0
+
+for md_path in src.glob("*.md"):
+    data = parse_md(md_path)
+
+    target = out / (md_path.stem + ".json")
+
+    with open(target, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+    count += 1
+    total_sections += len(data["sections"])
+
+print(f"解析了 {count} 篇, 总段落数 {total_sections}")        

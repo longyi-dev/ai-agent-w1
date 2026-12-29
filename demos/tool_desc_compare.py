@@ -44,16 +44,16 @@ tools_bad = [
 # 第 ③ 段是拉开差距的关键：它给模型划了负面边界，挡住那些"看似相关但不该调"的问题。
 tools_good = [
     {"type": "function", "function": {
-        "name": "get_time",
-        "description": "获取当前日期和时间。当用户问现在几点、今天几号时必须调用。不要用于计算时间差、日期加减或倒计时。",
-        "parameters": {"type": "object", "properties": {}, "required": []},
+            "name": "get_time",
+            "description": "获取当前日期和时间。当用户问现在几点、今天几号时必须调用。不要用于计算时间差、日期加减或倒计时。",
+            "parameters": {"type": "object", "properties": {}, "required": []},
     }},
-    {"type": "function", "function": {
-        "name": "count_words",
-        "description": "统计中文文本的字数（不含空格）。当用户要求数字数、统计篇幅时调用。不要用于数英文单词、统计某个词出现次数或计算字数以外的指标。",
-        "parameters": {"type": "object", "properties": {
-            "text": {"type": "string", "description": "要统计的中文文本"}}, "required": ["text"]},
-    }},
+        {"type": "function", "function": {
+            "name": "count_words",
+            "description": "统计中文文本的字数（不含空格）。当用户要求数字数、统计篇幅时调用。不要用于数英文单词、统计某个词出现次数或计算字数以外的指标。",
+            "parameters": {"type": "object", "properties": {
+                "text": {"type": "string", "description": "要统计的中文文本"}}, "required": ["text"]},
+            }},
 ]
 
 # ② 10 个问题 + expected（6 题实测拉开差距 + 4 题补的边界题）
@@ -98,7 +98,7 @@ def run_batch(tools, label):
         got = calls[0].function.name if calls else "无"  # 取第一个调用的工具名；没调用记为"无"
         ok = (got == exp)                      # 判定标准：实际调用的工具 == 期望调用的工具
         right += ok                            # True 按 1、False 按 0 累加（布尔值可直接参与加法）
-        print(f"{label} | {q[:18]:18} | 期望{exp:12} | 实际{got:12} | {'✅' if ok else '❌'}")
+        print(f"{label} | {questions[:18]:18} | 期望{exp:12} | 实际{got:12} | {'✅' if ok else '❌'}")
         # 逐题打印：问题截前 18 字对齐，期望/实际占 12 字宽，方便肉眼比对哪一题翻车
     print(f"{label}准确率: {right}/{len(questions)}")
     return right                               # 返回答对题数，供主流程汇总对比
@@ -159,7 +159,7 @@ def run_batch(tools,lable):
         print(f" {lable} | {q[:18]: 18} | 期望 {exp:12} | 实际 {got: 12} | {'✅' if ok else '❌'}”)
         print(f"{lable}准确率: {right}/{len(questions)}")
         return right
-              
+
         print("===差描述===")
         bad =run_batch(tools_bad, "差")
         print("\n,===好描述===")
